@@ -129,7 +129,7 @@ fn date_and_clock(s: &str, wide: bool) -> Option<Parsed<'_>> {
         (number(&s[..4])?, number(&s[5..7])?, number(&s[8..10])?, &rest[1..])
     } else if s.split(' ').next()?.contains('/') {
         let (date, rest) = s.split_once(' ')?;
-        let mut parts = date.split('/');
+        let mut parts = if wide { date.trim_end_matches(',') } else { date }.split('/');
         let (a, b, y) = (short(parts.next()?)?, short(parts.next()?)?, parts.next()?);
         if y.len() != 4 || parts.next().is_some() {
             return None;

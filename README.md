@@ -85,4 +85,4 @@ Some problems only show in your account: a click that belongs to another account
 
 The rules come from Google's help pages, read on 27 December 2026: [importing from files](https://support.google.com/google-ads/answer/7014069), [guidelines](https://support.google.com/google-ads/answer/15081888), [errors](https://support.google.com/google-ads/answer/13321563), [questions](https://support.google.com/google-ads/answer/10029210), and [preparing data for Data Manager](https://support.google.com/google-ads-data-manager/answer/14184381). If Google changes one, please open an issue.
 
-Made by [Admiral](https://meetadmiral.com/conversion-file-check). Not made or approved by Google. Google Ads is a trademark of Google LLC. MIT licence.
+Made by [Admiral](https://meetadmiral.com/google-ads-offline-conversion-file-check). Not made or approved by Google. Google Ads is a trademark of Google LLC. MIT licence.

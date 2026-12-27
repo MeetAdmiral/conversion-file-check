@@ -30,7 +30,7 @@ Options:
 Ends with 0 when there is nothing to fix, 1 when there are errors,
 2 when the file could not be read.
 
-More about each rule: https://meetadmiral.com/conversion-file-check
+More about each rule: https://meetadmiral.com/google-ads-offline-conversion-file-check
 ";
 const FOLD: usize = 5;
 

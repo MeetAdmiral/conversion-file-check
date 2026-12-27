@@ -213,6 +213,7 @@ fn day_first_dates_are_explained() {
 #[test]
 fn data_manager_takes_more_formats() {
     for t in [
+        "\"12/20/2026, 5:01:54 PM GMT-7\"",
         "2026-12-20T13:00:00Z",
         "2026-12-20 13:00:00+05:00",
         "2026-12-20 13:00:00.250-07",
@@ -398,5 +399,15 @@ fn control_signs_and_addresses_in_a_click_id_are_not_shown() {
         assert_eq!(codes(&r), vec![(3, "click-id")]);
         let message = &r.findings[0].message;
         assert!(!message.contains(char::is_control) && !message.contains("ana"), "{message:?}");
+    }
+}
+
+#[test]
+fn email_and_phone_columns_have_more_than_one_name() {
+    // Google shows the leads template only inside the account, so no spelling is called wrong here.
+    for (mail, phone) in [("Email", "Phone Number"), ("Email Address", "Phone"), ("email", "phone number")] {
+        let head = format!("{mail},{phone},Conversion Name,Conversion Time");
+        let r = run(&format!("{head}\nana@example.com,+919876543210,Lead,2026-12-20 09:15:00+0000\n"));
+        assert_eq!((r.kind, codes(&r)), (Kind::Upload, vec![]), "{head}");
     }
 }

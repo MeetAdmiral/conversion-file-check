@@ -22,8 +22,6 @@ const TEMPLATE: &[(&str, Option<Field>)] = &[
     ("Order ID", Some(OrderId)),
     ("Ad User Data", Some(AdUserData)),
     ("Ad Personalization", Some(AdPersonalization)),
-    ("Email", Some(Email)),
-    ("Phone Number", Some(Phone)),
     ("Attributed credit", None),
 ];
 
@@ -166,6 +164,13 @@ fn template_columns(header: &table::Row, out: &mut Findings) -> HashMap<Field, u
     for (i, cell) in header.cells.iter().enumerate() {
         let exact = TEMPLATE.iter().find(|(name, _)| name == cell);
         let near = TEMPLATE.iter().find(|(name, _)| plain(name) == plain(cell));
+        // Google shows the leads template only inside the account, so any usual name will do here.
+        if let Some(field @ (Email | Phone)) = guess(&plain(cell)) {
+            if found.insert(field, i).is_some() {
+                out.add(header.line, Error, "doubled-column", format!("There are two columns for \"{}\".", cut(cell)));
+            }
+            continue;
+        }
         let Some((name, field)) = exact.or(near) else {
             let what = if cell.trim().is_empty() {
                 "A column has no name.".to_string()
