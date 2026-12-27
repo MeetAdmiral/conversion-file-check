@@ -390,3 +390,13 @@ fn an_address_in_the_wrong_column_is_not_shown() {
     assert_eq!(codes(&r), vec![(3, "time-format"), (3, "value"), (3, "currency")]);
     assert!(r.findings.iter().all(|f| !f.message.contains("ana")));
 }
+
+#[test]
+fn control_signs_and_addresses_in_a_click_id_are_not_shown() {
+    for id in ["\u{1b}[2J\u{1b}[31mred", "a\u{9b}31mb", "ana@example.com"] {
+        let r = upload(&[&format!("{id},Lead,2026-12-20 09:15:00,10,USD")]);
+        assert_eq!(codes(&r), vec![(3, "click-id")]);
+        let message = &r.findings[0].message;
+        assert!(!message.contains(char::is_control) && !message.contains("ana"), "{message:?}");
+    }
+}

@@ -623,7 +623,7 @@ impl<'a> Rows<'a> {
 }
 
 fn click_id(line: usize, id: &str, gclid: bool, out: &mut Findings) {
-    let shown: String = id.trim().chars().take(8).collect();
+    let shown = start(id.trim(), 8);
     if !id.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-') {
         out.add(line, Error, "click-id", format!("The click id that starts with \"{shown}\" has a sign that no click id has. It holds letters, digits, - and _ only: not a web address, no spaces."));
     } else if gclid && id.len() < 20 {
@@ -645,14 +645,19 @@ fn is_email(s: &str) -> bool {
         && domain.contains('.')
 }
 
-/// Shortens a cell for a message. A cell in the wrong column may hold an address, which stays out.
+/// Shortens a cell for a message.
 fn cut(s: &str) -> String {
+    if s.chars().count() <= 40 {
+        return start(s, 40);
+    }
+    start(s, 37) + if s.contains('@') { "" } else { "..." }
+}
+
+/// The first signs of a cell, safe to print: control signs become spaces, so a file cannot send
+/// commands to the terminal, and an address in the wrong column stays out.
+fn start(s: &str, length: usize) -> String {
     if s.contains('@') {
         return "(an address)".into();
     }
-    let clean: String = s.chars().map(|c| if c.is_control() { ' ' } else { c }).collect();
-    if clean.chars().count() <= 40 {
-        return clean;
-    }
-    clean.chars().take(37).chain("...".chars()).collect()
+    s.chars().take(length).map(|c| if c.is_control() { ' ' } else { c }).collect()
 }
