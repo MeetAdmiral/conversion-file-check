@@ -1,0 +1,49 @@
+name: conversion-file-check
+title: Conversion File Check
+base: core24
+version: "0.1.0"
+license: MIT
+summary: Check a Google Ads offline conversion file before you upload it
+description: |
+  Google Ads takes a file of conversions that happened after the click: a call
+  that became a customer, a form that became a sale. It reports a wrong file
+  after the upload, sometimes hours later.
+
+  This program reads the file on your own computer first and names each line to
+  fix: times Google does not read, a missing time zone, conversions over 90
+  days old, broken click ids, wrong currency codes, the same conversion twice,
+  and hashes Google cannot match.
+
+  It knows the upload template and Data Manager, whose rules differ. It opens
+  no network connection, and it never prints what is in the email and phone
+  columns.
+
+  Try it:
+
+      conversion-file-check leads.csv
+
+  Made by Admiral. Not made or approved by Google. Google Ads is a trademark
+  of Google LLC.
+website: https://meetadmiral.com/conversion-file-check
+source-code: https://github.com/MeetAdmiral/conversion-file-check
+issues: https://github.com/MeetAdmiral/conversion-file-check/issues
+contact: support@meetadmiral.com
+grade: stable
+confinement: strict
+compression: xz
+platforms:
+  amd64:
+  arm64:
+    build-on: [amd64, arm64]
+    build-for: [arm64]
+
+apps:
+  conversion-file-check:
+    command: bin/conversion-file-check
+    plugs: [home]
+
+parts:
+  conversion-file-check:
+    plugin: rust
+    source: .
+    rust-channel: stable

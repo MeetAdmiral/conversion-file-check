@@ -1,0 +1,15 @@
+[package]
+name = "conversion-file-check"
+version = "0.1.0"
+edition = "2021"
+rust-version = "1.74"
+description = "Checks a Google Ads offline conversion file before you upload it, on your own computer, and names the line to fix."
+license = "MIT"
+homepage = "https://meetadmiral.com/conversion-file-check"
+repository = "https://github.com/MeetAdmiral/conversion-file-check"
+readme = "README.md"
+keywords = ["google-ads", "conversions", "csv", "gclid", "marketing"]
+categories = ["command-line-utilities"]
+exclude = [".github", "snap", "rustfmt.toml"]
+
+[dependencies]
