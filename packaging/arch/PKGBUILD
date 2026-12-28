@@ -8,6 +8,7 @@ url='https://meetadmiral.com/google-ads-offline-conversion-file-check'
 license=('MIT')
 depends=('glibc' 'libgcc')
 makedepends=('cargo')
+options=('!debug')
 source=("$pkgname-$pkgver.tar.gz::https://static.crates.io/crates/$pkgname/$pkgname-$pkgver.crate")
 sha256sums=('8d1e0563aea5749fb7b4fc071430beed54727897f06afb0159205d2aa4e127d3')
 
