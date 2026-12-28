@@ -1,0 +1,29 @@
+name: arch package
+on:
+  workflow_dispatch:
+  push:
+    paths: ['packaging/arch/**', '.github/workflows/arch.yml']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: archlinux:base-devel
+    timeout-minutes: 15
+    steps:
+      - run: pacman -Syu --noconfirm --needed git cargo namcap
+      - uses: actions/checkout@v4
+      - name: Build, test and install as a normal user
+        run: |
+          useradd -m builder
+          cp -r packaging/arch /home/builder/pkg
+          chown -R builder /home/builder/pkg
+          cd /home/builder/pkg
+          runuser -u builder -- makepkg --cleanbuild --noconfirm
+          namcap PKGBUILD ./*.pkg.tar.zst
+          pacman -U --noconfirm ./*.pkg.tar.zst
+          runuser -u builder -- makepkg --printsrcinfo | tee .SRCINFO
+          pacman -Qi conversion-file-check
+          conversion-file-check --version
+          cd /tmp
+          runuser -u builder -- conversion-file-check "$GITHUB_WORKSPACE/examples/leads.csv" || test $? -eq 1
